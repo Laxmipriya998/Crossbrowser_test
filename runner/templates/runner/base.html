@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cross-Browser Tester</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 20px; }
+    header { display:flex; align-items:center; gap:12px; margin-bottom: 20px; }
+    header a { text-decoration:none; color:#111; font-weight:600; }
+    .card { border:1px solid #ddd; border-radius:12px; padding:16px; margin-bottom:16px; }
+    .btn { display:inline-block; padding:8px 12px; border-radius:8px; border:1px solid #888; text-decoration:none; }
+    .btn-primary { background:#111; color:#fff; border-color:#111; }
+    .muted { color:#555; font-size:0.92rem; }
+    table { width:100%; border-collapse:collapse; }
+    th, td { border-bottom:1px solid #eee; padding:8px; text-align:left; }
+    pre { white-space:pre-wrap; background:#f8f8f8; padding:8px; border-radius:6px; }
+    img { max-width:100%; height:auto; }
+    .status { padding:2px 8px; border-radius:12px; font-size:0.85rem; }
+    .status.done { background:#e7f7ee; color:#137a2a; }
+    .status.failed { background:#fdecea; color:#b12a24; }
+    .status.running { background:#eef2ff; color:#3b5bdb; }
+    .status.queued { background:#fff9db; color:#aa8c00; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/">🏁 Cross-Browser Tester</a>
+  </header>
+  {% block content %}{% endblock %}
+</body>
+</html>

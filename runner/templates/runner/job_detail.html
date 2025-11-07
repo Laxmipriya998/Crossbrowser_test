@@ -1,0 +1,47 @@
+{% extends 'runner/base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Job #{{ job.id }}</h2>
+  <p><strong>URL:</strong> <a href="{{ job.url }}" target="_blank">{{ job.url }}</a></p>
+  <p><strong>Browsers:</strong> {{ job.browsers }}</p>
+  <p><strong>Tests:</strong> {{ job.tests }}</p>
+  <p>
+    <strong>Status:</strong>
+    <span class="status {{ job.status }}">{{ job.status|title }}</span>
+    {% if job.status != 'done' and job.status != 'failed' %}
+      <span class="muted">Refresh this page in a few seconds…</span>
+    {% endif %}
+  </p>
+  {% if report_url %}
+    <p><a class="btn" href="{{ report_url }}" target="_blank">Open HTML Report</a></p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h3>Results</h3>
+  {% for r in results %}
+    <div style="margin-bottom:20px;">
+      <h4>{{ r.browser|title }} — {{ r.passed|yesno:"PASS,FAIL" }}</h4>
+      <p>Load time: {{ r.load_time_ms|default:"-" }} ms</p>
+      {% if r.error_message %}
+        <pre>{{ r.error_message }}</pre>
+      {% endif %}
+      {% if r.screenshot %}
+        <div>
+          <div><strong>Screenshot</strong></div>
+          <img src="{{ r.screenshot.url }}" alt="screenshot">
+        </div>
+      {% endif %}
+      {% if r.diff_image %}
+        <div>
+          <div><strong>Visual Diff</strong> (vs first browser)</div>
+          <img src="{{ r.diff_image.url }}" alt="diff">
+        </div>
+      {% endif %}
+      <hr>
+    </div>
+  {% empty %}
+    <p class="muted">No results yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

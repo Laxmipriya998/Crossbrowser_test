@@ -1,0 +1,64 @@
+{% extends 'runner/base.html' %}
+{% block content %}
+<div class="card">
+  <h2>New Test</h2>
+  <form method="post">
+    {% csrf_token %}
+    <div>
+      {{ form.url.label_tag }}<br>
+      {{ form.url }}<br>
+      <small class="muted">{{ form.url.help_text }}</small>
+    </div>
+    <div style="margin-top:12px;">
+      <strong>Browsers</strong><br>
+      {{ form.browsers }}
+    </div>
+    <div style="margin-top:12px;">
+      <strong>Tests</strong><br>
+      {{ form.tests }}
+    </div>
+    <div style="margin-top:12px;">
+      {{ form.element_css.label_tag }}<br>
+      {{ form.element_css }}<br>
+      <small class="muted">{{ form.element_css.help_text }}</small>
+    </div>
+    <div style="margin-top:12px;">
+      {{ form.form_selector.label_tag }}<br>
+      {{ form.form_selector }}<br>
+      <small class="muted">{{ form.form_selector.help_text }}</small>
+    </div>
+    <div style="margin-top:12px;">
+      {{ form.form_payload.label_tag }}<br>
+      {{ form.form_payload }}<br>
+      <small class="muted">{{ form.form_payload.help_text }}</small>
+    </div>
+    <div style="margin-top:12px;">
+      <button class="btn btn-primary" type="submit">Run Test</button>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Recent Jobs</h2>
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>URL</th>
+      <th>Browsers</th>
+      <th>Status</th>
+      <th>Created</th>
+    </tr>
+    {% for j in jobs %}
+    <tr>
+      <td><a href="{% url 'job_detail' j.id %}">#{{ j.id }}</a></td>
+      <td>{{ j.url }}</td>
+      <td>{{ j.browsers }}</td>
+      <td><span class="status {{ j.status }}">{{ j.status|title }}</span></td>
+      <td>{{ j.created_at|date:"Y-m-d H:i" }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">No jobs yet.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

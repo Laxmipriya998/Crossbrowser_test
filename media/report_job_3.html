@@ -1,0 +1,47 @@
+<h2>Cross-Browser Report — Job #3</h2>
+<p>URL: <a href='https://httpbin.org/forms/post'>https://httpbin.org/forms/post</a></p>
+<p>Browsers: chrome, firefox</p>
+<p>Tests: page_load, element_check</p>
+<hr>
+<h3>Chrome</h3>
+<p>Status: FAIL | Load: - ms</p>
+<pre>[chrome] Fatal error: Message: unknown error: net::ERR_CONNECTION_TIMED_OUT
+  (Session info: chrome=141.0.7390.123)
+Stacktrace:
+	GetHandleVerifier [0x0xd1fe43+66515]
+	GetHandleVerifier [0x0xd1fe84+66580]
+	(No symbol) [0x0xb0dc48]
+	(No symbol) [0x0xb0b147]
+	(No symbol) [0x0xafe422]
+	(No symbol) [0x0xaffe1e]
+	(No symbol) [0x0xafe930]
+	(No symbol) [0x0xafe1e4]
+	(No symbol) [0x0xafdeef]
+	(No symbol) [0x0xafbe60]
+	(No symbol) [0x0xafc7fb]
+	(No symbol) [0x0xb117ce]
+	(No symbol) [0x0xb9d7f7]
+	(No symbol) [0x0xb7b1cc]
+	(No symbol) [0x0xb9cba7]
+	(No symbol) [0x0xb7afc6]
+	(No symbol) [0x0xb4c2ca]
+	(No symbol) [0x0xb4d154]
+	GetHandleVerifier [0x0xf77353+2521315]
+	GetHandleVerifier [0x0xf722d3+2500707]
+	GetHandleVerifier [0x0xd47c94+229924]
+	GetHandleVerifier [0x0xd381f8+165768]
+	GetHandleVerifier [0x0xd3ecad+193085]
+	GetHandleVerifier [0x0xd28158+100072]
+	GetHandleVerifier [0x0xd282f0+100480]
+	GetHandleVerifier [0x0xd125aa+11066]
+	BaseThreadInitThunk [0x0x7664fcc9+25]
+	RtlGetAppContainerNamedObjectPath [0x0x76f982ae+286]
+	RtlGetAppContainerNamedObjectPath [0x0x76f9827e+238]
+
+</pre>
+<hr>
+<h3>Firefox</h3>
+<p>Status: FAIL | Load: - ms</p>
+<pre>[firefox] Fatal error: Could not reach host. Are you offline?
+</pre>
+<hr>
